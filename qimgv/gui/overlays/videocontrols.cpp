@@ -19,6 +19,12 @@ VideoControls::VideoControls(FloatingWidgetContainer *parent) :
 
     lastPosition = -1;
 
+    onVolumeChanged(settings->volume());
+    connect(ui->volumeBar, &QSlider::valueChanged, this, [this](int volume) {
+        updateVolumeHint(volume);
+        emit volumeChangeRequested(volume);
+    });
+
     readSettings();
     connect(settings, &Settings::settingsChanged, this, &VideoControls::readSettings);
 
@@ -42,6 +48,8 @@ VideoControls::~VideoControls() {
 void VideoControls::setMode(PlaybackMode _mode) {
     mode = _mode;
     ui->muteButton->setVisible( (mode == PLAYBACK_VIDEO) );
+    ui->volumeBar->setVisible( (mode == PLAYBACK_VIDEO) );
+    recalculateGeometry();
 }
 
 void VideoControls::setPlaybackDuration(int duration) {
@@ -102,4 +110,23 @@ void VideoControls::onVideoMuted(bool mode) {
         ui->muteButton->setIconPath(":res/icons/common/buttons/videocontrols/mute-on24.png");
     else
         ui->muteButton->setIconPath(":res/icons/common/buttons/videocontrols/mute-off24.png");
+}
+
+// sync the slider with a volume set elsewhere (shortcuts, popup)
+void VideoControls::onVolumeChanged(int volume) {
+    ui->volumeBar->blockSignals(true);
+    ui->volumeBar->setValue(volume);
+    ui->volumeBar->blockSignals(false);
+    updateVolumeHint(ui->volumeBar->value());
+}
+
+void VideoControls::updateVolumeHint(int volume) {
+    ui->volumeBar->setToolTip(QString("Volume: %1%").arg(volume));
+    // drives the red "boost" styling in the stylesheet
+    bool boosted = volume > 100;
+    if(ui->volumeBar->property("boosted").toBool() != boosted) {
+        ui->volumeBar->setProperty("boosted", boosted);
+        ui->volumeBar->style()->unpolish(ui->volumeBar);
+        ui->volumeBar->style()->polish(ui->volumeBar);
+    }
 }

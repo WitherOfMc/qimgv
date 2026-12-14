@@ -19,6 +19,7 @@ void VideoControlsProxyWrapper::init() {
     connect(videoControls, &VideoControls::seekBackward,  this, &VideoControlsProxyWrapper::seekBackward);
     connect(videoControls, &VideoControls::seekForward, this, &VideoControlsProxyWrapper::seekForward);
     connect(videoControls, &VideoControls::seek,      this, &VideoControlsProxyWrapper::seek);
+    connect(videoControls, &VideoControls::volumeChangeRequested, this, &VideoControlsProxyWrapper::volumeChangeRequested);
 
     videoControls->setMode(stateBuf.mode);
     videoControls->setPlaybackDuration(stateBuf.duration);
@@ -75,6 +76,12 @@ void VideoControlsProxyWrapper::onVideoMuted(bool _mode) {
     } else {
         stateBuf.videoMuted = _mode;
     }
+}
+
+// no buffering needed, VideoControls reads the saved volume when created
+void VideoControlsProxyWrapper::onVolumeChanged(int volume) {
+    if(videoControls)
+        videoControls->onVolumeChanged(volume);
 }
 
 bool VideoControlsProxyWrapper::underMouse() {

@@ -26,17 +26,21 @@ public slots:
     void setPlaybackPosition(int);
     void onPlaybackPaused(bool);
     void onVideoMuted(bool);
+    void onVolumeChanged(int);
     void setMode(PlaybackMode _mode);
 
 signals:
     void seek(int pos);
     void seekForward();
     void seekBackward();
+    void volumeChangeRequested(int volume);
 
 private slots:
     void readSettings();
 
 private:
+    void updateVolumeHint(int volume);
+
     Ui::VideoControls *ui;
     int lastPosition;
     PlaybackMode mode;

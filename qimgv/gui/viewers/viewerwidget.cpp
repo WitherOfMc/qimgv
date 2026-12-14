@@ -58,6 +58,7 @@ ViewerWidget::ViewerWidget(QWidget *parent)
     connect(videoControls, &VideoControlsProxyWrapper::seekBackward,  this, &ViewerWidget::seekBackward);
     connect(videoControls, &VideoControlsProxyWrapper::seekForward, this, &ViewerWidget::seekForward);
     connect(videoControls, &VideoControlsProxyWrapper::seek,      this, &ViewerWidget::seek);
+    connect(videoControls, &VideoControlsProxyWrapper::volumeChangeRequested, this, &ViewerWidget::setVolume);
 
     enableImageViewer();
     setInteractionEnabled(true);
@@ -355,7 +356,18 @@ void ViewerWidget::volumeDown() {
     }
 }
 
+void ViewerWidget::setVolume(int volume) {
+    if(currentWidget == VIDEOPLAYER) {
+        videoPlayer->setVolume(volume);
+        settings->setVolume(volume);
+        // moving the slider means the user wants to hear it
+        if(volume > 0 && videoPlayer->muted())
+            toggleMute();
+    }
+}
+
 void ViewerWidget::showVolumeIndicator() {
+    videoControls->onVolumeChanged(videoPlayer->volume());
     volumeIndicator->setVolume(videoPlayer->volume());
     volumeIndicator->show(1500);
 }

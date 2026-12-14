@@ -113,6 +113,7 @@ public slots:
     void toggleMute();
     void volumeUp();
     void volumeDown();
+    void setVolume(int volume);
 
     void startPlayback();
     void showContextMenu();

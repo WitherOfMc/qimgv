@@ -26,6 +26,7 @@ signals:
     void seek(int pos);
     void seekForward();
     void seekBackward();
+    void volumeChangeRequested(int volume);
 
 public slots:
     void setPlaybackDuration(int);
@@ -33,6 +34,7 @@ public slots:
     void setMode(PlaybackMode);
     void onPlaybackPaused(bool);
     void onVideoMuted(bool);
+    void onVolumeChanged(int);
 
 private:
     FloatingWidgetContainer *container;

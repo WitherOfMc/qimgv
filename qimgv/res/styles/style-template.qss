@@ -460,6 +460,12 @@ VideoControls QSlider::sub-page:horizontal {
     border-bottom-left-radius: 3px;
 }
 
+VideoControls QSlider[boosted="true"]::sub-page:horizontal {
+    background: #e5534b;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
+
 /*----------------------------------------------------------------------------*/
 /* File copy - move window */
 /*----------------------------------------------------------------------------*/
