@@ -209,6 +209,8 @@ void SettingsDialog::readSettings() {
     ui->showInfoBarWindowed->setChecked(settings->infoBarWindowed());
     ui->showExtendedInfoTitle->setChecked(settings->windowTitleExtendedInfo());
     ui->cursorAutohideCheckBox->setChecked(settings->cursorAutohide());
+    ui->showPrintCheckBox->setChecked(settings->showPrint());
+    ui->contextMenuTooltipsCheckBox->setChecked(settings->contextMenuTooltips());
     ui->keepFitModeCheckBox->setChecked(settings->keepFitMode());
     if(settings->focusPointIn1to1Mode() == FOCUS_TOP)
         ui->focus1to1Top->setChecked(true);
@@ -356,6 +358,8 @@ void SettingsDialog::saveSettings() {
     settings->setInfoBarWindowed(ui->showInfoBarWindowed->isChecked());
     settings->setWindowTitleExtendedInfo(ui->showExtendedInfoTitle->isChecked());
     settings->setCursorAutohide(ui->cursorAutohideCheckBox->isChecked());
+    settings->setShowPrint(ui->showPrintCheckBox->isChecked());
+    settings->setContextMenuTooltips(ui->contextMenuTooltipsCheckBox->isChecked());
     settings->setKeepFitMode(ui->keepFitModeCheckBox->isChecked());
     if(ui->focus1to1Top->isChecked())
         settings->setFocusPointIn1to1Mode(FOCUS_TOP);

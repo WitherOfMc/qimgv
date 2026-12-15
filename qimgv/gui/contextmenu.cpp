@@ -150,8 +150,39 @@ void ContextMenu::setImageEntriesEnabled(bool mode) {
     ui->showLocation->setEnabled(mode);
 }
 
+// settings that can change while the app is running are applied every time the menu opens
+void ContextMenu::applySettings() {
+    ui->print->setVisible(settings->showPrint());
+
+    bool tips = settings->contextMenuTooltips();
+    auto tip = [tips](QWidget *item, const QString &name, const QString &action) {
+        if(!tips) {
+            item->setToolTip(QString());
+            return;
+        }
+        QString shortcut = actionManager->shortcutForAction(action);
+        item->setToolTip(shortcut.isEmpty() ? name : name + " (" + shortcut + ")");
+    };
+    // the icon-only buttons; the other entries already show their name
+    tip(ui->zoomIn,          tr("Zoom in"),            "zoomIn");
+    tip(ui->zoomOut,         tr("Zoom out"),           "zoomOut");
+    tip(ui->zoomOriginal,    tr("Original size"),      "fitNormal");
+    tip(ui->fitWidth,        tr("Fit width"),          "fitWidth");
+    tip(ui->fitWindow,       tr("Fit window"),         "fitWindow");
+    tip(ui->fitWindowStretch,tr("Fit window (stretch)"),"fitWindowStretch");
+    tip(ui->rotateLeft,      tr("Rotate left"),        "rotateLeft");
+    tip(ui->rotateRight,     tr("Rotate right"),       "rotateRight");
+    tip(ui->flipH,           tr("Flip horizontal"),    "flipH");
+    tip(ui->flipV,           tr("Flip vertical"),      "flipV");
+    tip(ui->crop,            tr("Crop"),               "crop");
+    tip(ui->resize,          tr("Resize"),             "resize");
+    // the menu height depends on which entries are visible
+    adjustSize();
+}
+
 void ContextMenu::showAt(QPoint pos) {
     switchToMainPage();
+    applySettings();
     QRect geom = geometry();
     geom.moveTopLeft(pos);
     setGeometry(geom);

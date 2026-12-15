@@ -644,6 +644,26 @@
                         </property>
                        </widget>
                       </item>
+                      <item row="2" column="1" colspan="2">
+                       <widget class="QCheckBox" name="showPrintCheckBox">
+                        <property name="toolTip">
+                         <string>When off, Print is removed from the right-click menu and the print shortcut does nothing.</string>
+                        </property>
+                        <property name="text">
+                         <string>Show print option</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item row="3" column="0" colspan="3">
+                       <widget class="QCheckBox" name="contextMenuTooltipsCheckBox">
+                        <property name="toolTip">
+                         <string>Show the name of a button when hovering over the icon buttons in the right-click menu.</string>
+                        </property>
+                        <property name="text">
+                         <string>Show button names on hover in the right-click menu</string>
+                        </property>
+                       </widget>
+                      </item>
                       <item row="0" column="0">
                        <widget class="QCheckBox" name="showInfoBarWindowed">
                         <property name="minimumSize">
