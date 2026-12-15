@@ -24,6 +24,13 @@ VideoControls::VideoControls(FloatingWidgetContainer *parent) :
         updateVolumeHint(volume);
         emit volumeChangeRequested(volume);
     });
+    // setValue() clamps to the slider range and fires valueChanged above
+    connect(ui->volumeDownButton, &QPushButton::clicked, this, [this]() {
+        ui->volumeBar->setValue(ui->volumeBar->value() - ui->volumeBar->singleStep());
+    });
+    connect(ui->volumeUpButton, &QPushButton::clicked, this, [this]() {
+        ui->volumeBar->setValue(ui->volumeBar->value() + ui->volumeBar->singleStep());
+    });
 
     readSettings();
     connect(settings, &Settings::settingsChanged, this, &VideoControls::readSettings);
@@ -48,7 +55,9 @@ VideoControls::~VideoControls() {
 void VideoControls::setMode(PlaybackMode _mode) {
     mode = _mode;
     ui->muteButton->setVisible( (mode == PLAYBACK_VIDEO) );
-    ui->volumeBar->setVisible( (mode == PLAYBACK_VIDEO) );
+    for(QWidget *w : {static_cast<QWidget*>(ui->volumeBar), static_cast<QWidget*>(ui->volumeDownButton),
+                      static_cast<QWidget*>(ui->volumeUpButton)})
+        w->setVisible( (mode == PLAYBACK_VIDEO) );
     recalculateGeometry();
 }
 
@@ -122,6 +131,9 @@ void VideoControls::onVolumeChanged(int volume) {
 
 void VideoControls::updateVolumeHint(int volume) {
     ui->volumeBar->setToolTip(QString("Volume: %1%").arg(volume));
+    ui->volumeBar->setText(QString("%1%").arg(volume));
+    ui->volumeDownButton->setEnabled(volume > ui->volumeBar->minimum());
+    ui->volumeUpButton->setEnabled(volume < ui->volumeBar->maximum());
     // drives the red "boost" styling in the stylesheet
     bool boosted = volume > 100;
     if(ui->volumeBar->property("boosted").toBool() != boosted) {

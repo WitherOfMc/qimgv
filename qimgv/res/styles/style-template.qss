@@ -466,6 +466,36 @@ VideoControls QSlider[boosted="true"]::sub-page:horizontal {
     border-bottom-left-radius: 3px;
 }
 
+/* percentage drawn inside the volume bar: light on the empty part, dark on the filled part */
+VideoControls VideoSlider#volumeBar {
+    qproperty-textColor: %text_hc2%;
+    qproperty-textColorFilled: %widget%;
+}
+
+VideoControls VideoSlider#volumeBar[boosted="true"] {
+    qproperty-textColorFilled: #ffffff;
+}
+
+VideoControls QPushButton {
+    background-color: %button%;
+    color: %text_hc2%;
+    border: none;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+VideoControls QPushButton:hover {
+    background-color: %button_hover%;
+}
+
+VideoControls QPushButton:pressed {
+    background-color: %button_pressed%;
+}
+
+VideoControls QPushButton:disabled {
+    color: %text_lc2%;
+}
+
 /*----------------------------------------------------------------------------*/
 /* File copy - move window */
 /*----------------------------------------------------------------------------*/

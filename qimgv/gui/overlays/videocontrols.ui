@@ -186,6 +186,46 @@
     </widget>
    </item>
    <item>
+    <widget class="QPushButton" name="volumeDownButton">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="focusPolicy">
+      <enum>Qt::NoFocus</enum>
+     </property>
+     <property name="toolTip">
+      <string notr="true">Volume down</string>
+     </property>
+     <property name="text">
+      <string notr="true">-</string>
+     </property>
+     <property name="autoRepeat">
+      <bool>true</bool>
+     </property>
+     <property name="autoRepeatDelay">
+      <number>400</number>
+     </property>
+     <property name="autoRepeatInterval">
+      <number>80</number>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="VideoSlider" name="volumeBar">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -195,14 +235,14 @@
      </property>
      <property name="minimumSize">
       <size>
-       <width>75</width>
-       <height>20</height>
+       <width>96</width>
+       <height>24</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>75</width>
-       <height>20</height>
+       <width>96</width>
+       <height>24</height>
       </size>
      </property>
      <property name="focusPolicy">
@@ -219,6 +259,46 @@
      </property>
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="volumeUpButton">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="focusPolicy">
+      <enum>Qt::NoFocus</enum>
+     </property>
+     <property name="toolTip">
+      <string notr="true">Volume up</string>
+     </property>
+     <property name="text">
+      <string notr="true">+</string>
+     </property>
+     <property name="autoRepeat">
+      <bool>true</bool>
+     </property>
+     <property name="autoRepeatDelay">
+      <number>400</number>
+     </property>
+     <property name="autoRepeatInterval">
+      <number>80</number>
      </property>
     </widget>
    </item>
