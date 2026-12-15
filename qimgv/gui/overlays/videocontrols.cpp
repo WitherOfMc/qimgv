@@ -19,10 +19,19 @@ VideoControls::VideoControls(FloatingWidgetContainer *parent) :
 
     lastPosition = -1;
 
+    // fixed width so the bar doesn't jump around as the number changes (0% .. 150%)
+    ui->volumeLabel->setFixedWidth(ui->volumeLabel->fontMetrics().horizontalAdvance("150%") + 4);
     onVolumeChanged(settings->volume());
     connect(ui->volumeBar, &QSlider::valueChanged, this, [this](int volume) {
         updateVolumeHint(volume);
         emit volumeChangeRequested(volume);
+    });
+    // setValue() clamps to the slider range and fires valueChanged above
+    connect(ui->volumeDownButton, &QPushButton::clicked, this, [this]() {
+        ui->volumeBar->setValue(ui->volumeBar->value() - ui->volumeBar->singleStep());
+    });
+    connect(ui->volumeUpButton, &QPushButton::clicked, this, [this]() {
+        ui->volumeBar->setValue(ui->volumeBar->value() + ui->volumeBar->singleStep());
     });
 
     readSettings();
@@ -48,7 +57,9 @@ VideoControls::~VideoControls() {
 void VideoControls::setMode(PlaybackMode _mode) {
     mode = _mode;
     ui->muteButton->setVisible( (mode == PLAYBACK_VIDEO) );
-    ui->volumeBar->setVisible( (mode == PLAYBACK_VIDEO) );
+    for(QWidget *w : {static_cast<QWidget*>(ui->volumeBar), static_cast<QWidget*>(ui->volumeDownButton),
+                      static_cast<QWidget*>(ui->volumeUpButton), static_cast<QWidget*>(ui->volumeLabel)})
+        w->setVisible( (mode == PLAYBACK_VIDEO) );
     recalculateGeometry();
 }
 
@@ -122,11 +133,16 @@ void VideoControls::onVolumeChanged(int volume) {
 
 void VideoControls::updateVolumeHint(int volume) {
     ui->volumeBar->setToolTip(QString("Volume: %1%").arg(volume));
+    ui->volumeLabel->setText(QString("%1%").arg(volume));
+    ui->volumeDownButton->setEnabled(volume > ui->volumeBar->minimum());
+    ui->volumeUpButton->setEnabled(volume < ui->volumeBar->maximum());
     // drives the red "boost" styling in the stylesheet
     bool boosted = volume > 100;
     if(ui->volumeBar->property("boosted").toBool() != boosted) {
-        ui->volumeBar->setProperty("boosted", boosted);
-        ui->volumeBar->style()->unpolish(ui->volumeBar);
-        ui->volumeBar->style()->polish(ui->volumeBar);
+        for(QWidget *w : {static_cast<QWidget*>(ui->volumeBar), static_cast<QWidget*>(ui->volumeLabel)}) {
+            w->setProperty("boosted", boosted);
+            w->style()->unpolish(w);
+            w->style()->polish(w);
+        }
     }
 }
