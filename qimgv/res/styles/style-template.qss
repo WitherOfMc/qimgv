@@ -466,8 +466,14 @@ VideoControls QSlider[boosted="true"]::sub-page:horizontal {
     border-bottom-left-radius: 3px;
 }
 
-VideoControls QLabel[boosted="true"] {
-    color: #ff7b72;
+/* percentage drawn inside the volume bar: light on the empty part, dark on the filled part */
+VideoControls VideoSlider#volumeBar {
+    qproperty-textColor: %text_hc2%;
+    qproperty-textColorFilled: %widget%;
+}
+
+VideoControls VideoSlider#volumeBar[boosted="true"] {
+    qproperty-textColorFilled: #ffffff;
 }
 
 VideoControls QPushButton {
