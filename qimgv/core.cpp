@@ -1164,6 +1164,8 @@ void Core::setWallpaper() {
 }
 
 void Core::print() {
+    if(!settings->showPrint())
+        return;
     if(model->isEmpty())
         return;
     PrintDialog p(mw);

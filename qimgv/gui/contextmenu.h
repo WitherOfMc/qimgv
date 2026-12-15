@@ -27,6 +27,7 @@ private:
     QTimer mTimer;
 
     void fillOpenWithMenu();
+    void applySettings();
 
 signals:
     void showScriptSettings();

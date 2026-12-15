@@ -911,6 +911,22 @@ void Settings::setWindowTitleExtendedInfo(bool mode) {
 }
 
 //------------------------------------------------------------------------------
+bool Settings::showPrint() {
+    return settings->settingsConf->value("showPrint", true).toBool();
+}
+
+void Settings::setShowPrint(bool mode) {
+    settings->settingsConf->setValue("showPrint", mode);
+}
+
+bool Settings::contextMenuTooltips() {
+    return settings->settingsConf->value("contextMenuTooltips", true).toBool();
+}
+
+void Settings::setContextMenuTooltips(bool mode) {
+    settings->settingsConf->setValue("contextMenuTooltips", mode);
+}
+//------------------------------------------------------------------------------
 bool Settings::cursorAutohide() {
     return settings->settingsConf->value("cursorAutohiding", true).toBool();
 }

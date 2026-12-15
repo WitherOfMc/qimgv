@@ -258,6 +258,12 @@ public:
 
     const QMultiMap<QByteArray, QByteArray> videoFormats() const;
 
+    // false: hide Print from the context menu and ignore the print shortcut
+    bool showPrint();
+    void setShowPrint(bool mode);
+    // names (and shortcuts) of the icon-only context menu buttons on hover
+    bool contextMenuTooltips();
+    void setContextMenuTooltips(bool mode);
     bool printLandscape();
     void setPrintLandscape(bool mode);
     bool printPdfDefault();
