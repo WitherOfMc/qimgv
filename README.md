@@ -1,8 +1,6 @@
-## :exclamation: Updates may be slow due to war in Ukraine :sunflower: :sunflower: :sunflower:
-
 qimgv | Current version: 1.0.3
 =====
-Image viewer. Fast, easy to use. Optional video support.
+Image viewer with optional video support. Fork of [easymodo/qimgv](https://github.com/easymodo/qimgv) with an improved volume control and a few extra settings.
 
 ## Screenshots
 
@@ -10,29 +8,47 @@ Main window & panel        |  Folder view   |  Settings window
 :-------------------------:|:-------------------------:|:-------------------------:|
 [![img1](qimgv/distrib/screenshots/qimgv0.9_1_thumb.jpg)](qimgv/distrib/screenshots/qimgv0.9_1.jpg?raw=true)  |  [![img2](qimgv/distrib/screenshots/qimgv0.9_2_thumb.jpg)](qimgv/distrib/screenshots/qimgv0.9_2.jpg?raw=true) | [![img3](qimgv/distrib/screenshots/qimgv_3_thumb.jpg)](qimgv/distrib/screenshots/qimgv_3.jpg?raw=true)
 
-## Key features:
+## Features
 
-- Simple UI
-
-- Fast
-
-- Easy to use
-
-- Fully configurable, including themes, shortcuts
-
+- Fully configurable, including themes and shortcuts
 - High quality scaling
-
-- Basic image editing: Crop, Rotate and Resize
-
-- Ability to quickly copy / move images to different folders
-
-- Experimental video playback via libmpv
-
+- Basic image editing: crop, rotate, resize
+- Quick copy / move of images to different folders
+- Video playback via libmpv, with a volume control that goes up to 150%
 - Folder view mode
+- Run shell scripts on the current image
+- Extra image formats through plugins (JPEG-XL, AVIF, APNG, HEIF, RAW)
 
-- Ability to run shell scripts
+## What's new in this fork
 
-## Default control scheme:
+### Volume control
+
+While a video is playing, the control bar has a full volume control next to the mute button:
+
+`[mute] [-] [ slider with % ] [+]`
+
+- The **slider** shows the current volume as a percentage inside the bar. Click or drag to set it.
+- The **-** and **+** buttons change the volume by 5%. Hold a button to repeat. They are disabled at 0% and 150%.
+- Volume can be **boosted up to 150%**. Everything above 100% is shown in red.
+- Scrolling the mouse wheel over the volume slider does nothing, so it can't be changed by accident.
+- Moving the slider unmutes the video.
+- A small volume indicator also appears at the top of the window when the volume is changed with the `volumeUp` / `volumeDown` actions. These have no default shortcut; assign them in __Settings > Controls__.
+- __Settings > General > Video playback > Remember volume__ (on by default): restore the last volume on startup. Turn it off to always start at 100%.
+
+### Right-click menu
+
+Both options are in __Settings > General > User interface__ and apply the next time the menu is opened:
+
+- __Show print option__ (on by default): turn it off to remove Print from the right-click menu. The print shortcut (Ctrl+P) is disabled as well.
+- __Show button names on hover in the right-click menu__ (on by default): hovering over the icon-only buttons (zoom, fit, rotate, flip, crop, resize) shows their name and shortcut.
+
+### Build and packaging
+
+- The Windows package is built automatically by GitHub Actions and works with current MSYS2 (see [Installation](#installation)).
+- The version is defined in one place, `project(VERSION ...)` in `CMakeLists.txt`.
+- Exif support builds against exiv2 0.28 as well as older versions.
+
+## Default control scheme
 
 | Action  | Shortcut |
 | ------------- | ------------- |
@@ -40,8 +56,8 @@ Main window & panel        |  Folder view   |  Settings window
 | Previous image  | Left arrow / MouseWheel |
 | Goto first image  | Home |
 | Goto last image  | End |
-| Zoom in  | Ctrl+MouseWheel / Crtl+Up |
-| Zoom out  | Ctrl+MouseWheel / Crtl+Down |
+| Zoom in  | Ctrl+MouseWheel / Ctrl+Up |
+| Zoom out  | Ctrl+MouseWheel / Ctrl+Down |
 | Zoom (alt. method) | Hold right mouse button & move up / down |
 | Fit mode: window | 1 |
 | Fit mode: width | 2 |
@@ -65,161 +81,92 @@ Main window & panel        |  Folder view   |  Settings window
 | Save As  | Ctrl+Shift+S |
 | Folder view | Enter / Backspace |
 | Open | Ctrl+O |
-| Print / Export PDF | Ctrl+P |
+| Print / Export PDF | Ctrl+P (can be disabled, see above) |
 | Settings  | P |
 | Exit application | Esc / Ctrl+Q / Alt+X / MiddleClick |
 
-... and more.
+... and more. Every shortcut can be changed in __Settings > Controls__.
 
-Note: you can configure every shortcut by going to __Settings > Controls__
+## User interface
 
-# User interface
+The UI is kept uncluttered: elements show up only when you need them. There is a pull-down panel with thumbnails, a folder view, and a context menu on right click.
 
-The idea is to have a uncluttered, simple and easy to use UI. You can see UI elements only when you need them.
+### Quick copy / quick move
 
-There is a pull-down panel with thumbnails, as well as folder view. You can also bring up a context menu via right click.
+Bring up the panel with the C or M shortcut. It shows 9 destination directories; click the folder icon to change them. With the panel visible, press 1 - 9 to copy / move the current image to the matching directory. Press C or M again to hide the panel.
 
-## Using quick copy / quick move panels
+### Running scripts
 
-Bring up the panel with C or M shortcut. You will see 9 destination directories, click on the folder icon to change them.
+You can run custom scripts on the current image. Open __Settings > Scripts__ and press Add. You can use a shell command or a shell script.
 
-With panel visible, use 1 - 9 keys to copy/move current image to corresponding directory.
-
-When you are done press C or M again to hide the panel.
-
-## Running scripts
-
-You can run custom scripts on a current image.
-
-Open __Settings > Scripts__. Press Add. Here you can choose between a shell command and a shell script. 
-
-Example of a command: 
+Example of a command:
 
 `convert %file% %file%_.pdf`
 
-Example of a shell script file (`$1` will be image path): 
+Example of a shell script file (`$1` is the image path):
 ```
 #!/bin/bash
 gimp "$1"
 ```
-_Note: The script file must be an executable. Also, "shebang" (`#!/bin/bash`) needs to be present._
+_The script file must be executable and start with a "shebang" (`#!/bin/bash`)._
 
-When you've created your script go to __Settings > Controls > Add__, then select it and assign a shortcut like for any regular action.
+Then go to __Settings > Controls > Add__, select the script and assign a shortcut like for any other action.
 
-## HiDPI (Linux / MacOS only)
+### HiDPI (Linux / macOS only)
 
-If qimgv appears too small / too big on your display, you can override the scale factor. Example:
+If qimgv looks too small or too big, override the scale factor:
 ```
 QT_SCALE_FACTOR="1.5" qimgv /path/to/image.png
 ```
-You can put it in `qimgv.desktop` file to make it permanent. Using values less than `1.0` is not supported.
+You can put this in the `qimgv.desktop` file to make it permanent. Values below `1.0` are not supported. qimgv also follows the global scale factor set in KDE's system settings.
 
-qimgv should also obey the global scale factor set in KDE's systemsettings.
+### High quality scaling
 
-## High quality scaling
+Better scaling filters are available when built with `opencv` support (on by default). Choose one in __Settings > View__; `Bicubic` or `Bilinear+sharpen` is recommended.
 
-qimgv supports nicer scaling filters when compiled with `opencv` support (ON by default, but might vary depending on your linux distribution). Filter options are available in __Settings > Scaling__. `Bicubic` or `bilinear+sharpen` is recommended.
+## Additional image formats
 
-# Additional image formats
-
-qimgv can open some extra formats via third-party image plugins. All of them are included with windows package.
+qimgv can open some extra formats through third-party Qt image plugins. All of them are included in the Windows package.
 
 | Format  | Plugin |
 | ------- | ------------- |
-| JPEG-XL | [github.com/novomesk/qt-jpegxl-image-plugin](https://github.com/novomesk/qt-jpegxl-image-plugin) |
-| AVIF | [github.com/novomesk/qt-avif-image-plugin](https://github.com/novomesk/qt-avif-image-plugin) |
-| APNG | [github.com/Skycoder42/QtApng](https://github.com/Skycoder42/QtApng) |
-| HEIF / HEIC | [github.com/jakar/qt-heif-image-plugin](https://github.com/jakar/qt-heif-image-plugin) |
-| RAW | [https://gitlab.com/mardy/qtraw](https://gitlab.com/mardy/qtraw) |
+| JPEG-XL | [novomesk/qt-jpegxl-image-plugin](https://github.com/novomesk/qt-jpegxl-image-plugin) |
+| AVIF | [novomesk/qt-avif-image-plugin](https://github.com/novomesk/qt-avif-image-plugin) |
+| APNG | [Skycoder42/QtApng](https://github.com/Skycoder42/QtApng) |
+| HEIF / HEIC | [jakar/qt-heif-image-plugin](https://github.com/jakar/qt-heif-image-plugin) |
+| RAW | [mardy/qtraw](https://gitlab.com/mardy/qtraw) |
 
-# Installation
+## Installation
 
-## Windows
-  
-  Windows builds are portable (everything is contained within the install folder). The installer also sets up file associations.
-  
-  _NOTE: `-video` variants include mpv for video support_
-  
-  Grab the latest version from the [releases page](https://github.com/easymodo/qimgv/releases)
+### Windows
 
-  Alternatively you can install it with Chocolatey:
-  
-  ```
-  choco install qimgv
-  ```
-  
-  Or WinGet:
-  
-  ```
-  winget install --id easymodo.qimgv
-  ```
+Download the latest `qimgv-x64_*.7z` from the [releases page](https://github.com/WitherOfMc/qimgv/releases) (the `latest-dev` pre-release) and extract it anywhere. The build is portable and includes video support: everything stays in the extracted folder.
 
-## GNU+Linux
+The package is built by the __msys2 dev-latest__ GitHub Actions workflow (`.github/workflows/build-package.yml`, using `scripts/build-qimgv.sh`). It runs on every push to `master` and can also be started by hand from the Actions tab.
 
-### Arch Linux / Manjaro / etc.
+### Linux and other systems
 
-AUR package: 
+There is no prebuilt package for this fork, so build it from source:
 
 ```
-qimgv-git
-```
-  
-### Ubuntu / Linux Mint / Pop!\_OS / etc.
-
-```
-sudo apt install qimgv
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
 
-### Fedora
+You need Qt 5.12+ or Qt 6 (Core, Widgets, Svg, PrintSupport; Qt 6 also needs OpenGLWidgets) and exiv2. Optional features are controlled with CMake options:
 
-```
-sudo dnf install qimgv
-```
+| Option | Default | Description |
+| ------ | ------- | ----------- |
+| `VIDEO_SUPPORT` | ON | Video playback (needs libmpv) |
+| `OPENCV_SUPPORT` | ON | High quality scaling (needs OpenCV) |
+| `EXIV2` | ON | Read / write exif tags |
+| `KDE_SUPPORT` | OFF | Background blur on KDE |
+| `USE_QT5` | ON | Prefer Qt 5 if both Qt versions are installed |
 
-### OpenSUSE
+Example: `cmake -S . -B build -DVIDEO_SUPPORT=OFF`
 
-```
-zypper install qimgv
-```
+More details on dependencies are in the upstream wiki: [Compiling qimgv from source](https://github.com/easymodo/qimgv/wiki/Compiling-qimgv-from-source).
 
-### Gentoo
+## Credits
 
-```
-emerge qimgv
-```
-
-### Void linux
-
-```
-xbps-install -S qimgv
-```
-
-### Alpine Linux
-
-```
-apk add qimgv
-```
-
-## BSD
-
-### FreeBSD
-
-```
-pkg install qimgv
-```
-
-This list may be incomplete. 
-
-## Compiling from source
-
-See [Compiling qimgv from source](https://github.com/easymodo/qimgv/wiki/Compiling-qimgv-from-source) on the wiki
-
-# Donate
-
-If you wish to give me a few bucks, please consider donating to the Ukrainian Army instead:
-
-[https://savelife.in.ua/en/donate-en/#donate-army-card-once](https://savelife.in.ua/en/donate-en/#donate-army-card-once)
-
-[https://u24.gov.ua/](https://u24.gov.ua/)
-
-This directly increases the chances of me being able to work on this in future
+qimgv is written by [easymodo](https://github.com/easymodo) and contributors, and is licensed under the GPL (see `LICENSE`).
