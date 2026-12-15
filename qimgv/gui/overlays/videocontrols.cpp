@@ -19,6 +19,8 @@ VideoControls::VideoControls(FloatingWidgetContainer *parent) :
 
     lastPosition = -1;
 
+    // scrolling over the volume bar must not change the volume
+    ui->volumeBar->setWheelEnabled(false);
     onVolumeChanged(settings->volume());
     connect(ui->volumeBar, &QSlider::valueChanged, this, [this](int volume) {
         updateVolumeHint(volume);

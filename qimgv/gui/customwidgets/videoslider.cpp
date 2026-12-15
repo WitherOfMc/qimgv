@@ -61,3 +61,10 @@ void VideoSlider::setValueAtCursor(QPoint pos) {
         setValue(minimum() + ((maximum() - minimum()) * pos.x()) / width() );
     emit sliderMovedX(value());
 }
+
+void VideoSlider::wheelEvent(QWheelEvent *event) {
+    if(mWheelEnabled)
+        QSlider::wheelEvent(event);
+    else
+        event->accept(); // swallow it, don't change the value
+}

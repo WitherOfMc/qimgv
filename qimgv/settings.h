@@ -120,6 +120,10 @@ public:
     void setPlayVideoSounds(bool mode);
     void setVolume(int vol);
     int volume();
+    // true: restore the last volume on startup; false: always start at DEFAULT_VOLUME
+    bool rememberVolume();
+    void setRememberVolume(bool mode);
+    static constexpr int DEFAULT_VOLUME = 100;
     QString thumbnailCacheDir();
     QString mpvBinary();
     void setMpvBinary(QString path);
@@ -316,6 +320,7 @@ private:
     QDir *mTmpDir, *mThumbCacheDir, *mConfDir;
     ColorScheme mColorScheme;
     QMultiMap<QByteArray, QByteArray> mVideoFormatsMap; // [mimetype, format]
+    int mSessionVolume = -1; // volume in use this session, -1 = not changed yet
     void loadTheme();
     void saveTheme();
     void createColorVariants();

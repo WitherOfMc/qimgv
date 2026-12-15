@@ -1666,6 +1666,16 @@
                        </property>
                       </widget>
                      </item>
+                     <item>
+                      <widget class="QCheckBox" name="rememberVolumeCheckBox">
+                       <property name="toolTip">
+                        <string>When off, the volume starts at 100% every time the application is launched</string>
+                       </property>
+                       <property name="text">
+                        <string>Remember volume</string>
+                       </property>
+                      </widget>
+                     </item>
                     </layout>
                    </widget>
                   </item>

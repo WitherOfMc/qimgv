@@ -447,11 +447,29 @@ void Settings::setPlayVideoSounds(bool mode) {
 }
 //------------------------------------------------------------------------------
 void Settings::setVolume(int vol) {
-    settings->stateConf->setValue("volume", vol);
+    settings->mSessionVolume = vol;
+    if(rememberVolume())
+        settings->stateConf->setValue("volume", vol);
 }
 
 int Settings::volume() {
-    return settings->stateConf->value("volume", 100).toInt();
+    // changed during this session: keep using that, whatever the option says
+    if(settings->mSessionVolume >= 0)
+        return settings->mSessionVolume;
+    if(!rememberVolume())
+        return int(DEFAULT_VOLUME);
+    return settings->stateConf->value("volume", int(DEFAULT_VOLUME)).toInt();
+}
+
+bool Settings::rememberVolume() {
+    return settings->settingsConf->value("rememberVolume", true).toBool();
+}
+
+void Settings::setRememberVolume(bool mode) {
+    settings->settingsConf->setValue("rememberVolume", mode);
+    // turned on: save what is currently in use
+    if(mode && settings->mSessionVolume >= 0)
+        settings->stateConf->setValue("volume", settings->mSessionVolume);
 }
 //------------------------------------------------------------------------------
 FolderViewMode Settings::folderViewMode() {
